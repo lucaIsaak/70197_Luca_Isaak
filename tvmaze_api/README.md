@@ -83,5 +83,4 @@ The home page of the app, with the featured show and the first poster row (your 
 **Assistance**
 - This project was built with **Claude Code** (Anthropic's AI coding assistant), following the structure of my Books project. I chose the project idea and scope, set up and debugged Supabase, and tested the app.
 - Claude Code also helped with the README and the audit in `AUDIT.md`.
-- The Learning sections in this README were drafted with Claude Code from the full context of our working session and my project history, which my professor allowed. I reviewed them.
 - Data: TVmaze API (CC BY-SA 4.0, see above). Libraries: requests, supabase-py, Streamlit, pandas. No other tutorials or external code.

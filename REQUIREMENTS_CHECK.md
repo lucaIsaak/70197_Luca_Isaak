@@ -21,7 +21,7 @@ Working checklist against the course's submission guidelines (`individual-submis
 | 13 | README: Data persistence | done | All three |
 | 14 | README: User interaction | done | All three |
 | 15 | README: Setup (installation, dependencies, configuration, run) | done | `requirements.txt` and `.env.example` in both Python projects |
-| 16 | README: Learning (what you learned, a challenge, how you approached it) | done | All three. Drafted with Claude Code from full context (allowed by the professor); to be reviewed by the author. |
+| 16 | README: Learning (what you learned, a challenge, how you approached it) | done | I wrote all three myself, and Claude then refined them using context from our chat.|
 | 17 | README: Limitations and assistance (incomplete features, AI tools, tutorials, external code) | done | All three |
 | 18 | Screenshot or short demonstration per project | done | Extension: new tab page and Shadow page. Books and TVmaze: home page of each app. |
 | 19 | "Not applicable" with a reason for topics that don't apply | done | No topic needed it. |

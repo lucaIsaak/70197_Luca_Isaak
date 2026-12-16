@@ -57,5 +57,4 @@ The "Shadow" page with the digital twin and the guesses a website could make abo
 **Assistance**
 - The code was written with **Claude Code** (Anthropic's AI coding assistant), working from my feature spec in `PM-doc.md`. I defined the features, tested each version in Chrome and decided what to keep or change.
 - Claude Code also helped prepare this folder for submission: README, permission table, project `.gitignore`, the contact line in the privacy policy, and the audit in `AUDIT.md`.
-- The Learning sections in this README were drafted with Claude Code from the full context of our working session and my project history, which my professor allowed. I reviewed them.
 - External code: three.js r160 (MIT license, `vendor/`) for the 3D twin view. No other tutorials or external code.

@@ -59,4 +59,5 @@ The home page of the app, with a featured book and the first row of covers:
 **Assistance**
 - The scraper and loader were written with **Claude Code** (Anthropic's AI coding assistant) in October 2026. I ran the scrapes, set up Supabase and checked the data.
 - For the submission, Claude Code helped with the Streamlit interface (`app.py`), the README, the fix for loading `.env` from any folder, the re-runnable `schema.sql`, and the audit in `AUDIT.md`.
+- I wrote the Learning sections myself; Claude Code then refined the wording using context from our working session.
 - Libraries: requests, BeautifulSoup, supabase-py, Streamlit, pandas. No other tutorials or external code.

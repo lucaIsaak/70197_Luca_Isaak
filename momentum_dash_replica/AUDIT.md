@@ -1,7 +1,7 @@
 # Audit: momentum_dash_replica (Reef)
 
 ## How the audit was run
-The audit prompt from the submission guidelines was run with Claude Code (coding assistant) from this folder on 2026-11-25, read-only: no files modified, no project code executed, nothing committed or pushed. Findings were reviewed, fixes applied, and the audit was run again the same day (run 2). After the README sections were completed, a third run checked the whole repository, including its full Git history (run 3).
+The audit prompt from the submission guidelines was run with Claude Code (coding assistant) from this folder on 2026-11-25, read-only: no files modified, no project code executed, nothing committed or pushed. Findings were reviewed, fixes applied, and the audit was run again the same day (run 2). After the README sections were completed, a third run checked the whole repository, including its full Git history (run 3). A final run on 2026-12-16 re-checked the screenshots and the redesigned apps added after run 3 (run 4).
 
 ## What was checked
 - Tracked and untracked files (`git ls-files`, `git status`) and files ignored by `.gitignore`
@@ -43,6 +43,18 @@ Checked the full Git history of the submission repository (not only the current 
 
 - Issue 1: Learning and Limitations/assistance sections are now written. **Still open:** screenshot.
 - No new issues.
+
+## Run 4: final re-audit before submission
+Run on 2026-12-16 with the same prompt, read-only, on the pushed `main` branch. It covered the commits made after run 3 and the full Git history again. No extension code changed after run 3; only the README and the two screenshots were added.
+
+| # | Location | Finding | Action needed? | Result |
+|---|---|---|---|---|
+| 1 | `README.md` | Screenshot (still open after run 3) | Yes | **Resolved:** `screenshot-newtab.png` and `screenshot-shadow.png` are committed and shown in the README |
+| 7 | `screenshot-shadow.png` | Shows the twin's guesses about me: a city-level location ("Lisbon area") and my browser languages | Possible concern | No action: city-level and not identifying, and it is exactly what the feature demonstrates. No browsing history, sites, names or e-mail are visible. `screenshot-newtab.png` shows an empty to-do list and blocklist |
+| 8 | Commit metadata | My personal e-mail address is the author of every commit, so it is public | Possible concern | No action: a conscious decision. It is not a secret, and the repository is submitted under my name |
+| 9 | Repository root | `audit-evidence.pdf` sits untracked in the root | Yes | Added to the root `.gitignore`; the PDF goes by email, not into the repository |
+
+Rechecked: no keys, tokens, e-mail addresses or local paths in any tracked file or past commit; `manifest.json` is valid JSON; the privacy contact points to the public GitHub profile. The repository opens while logged out of GitHub. No issues remain open.
 
 ## Remaining limitations
 - The extension was not loaded in Chrome during the audit (the prompt forbids executing project code).

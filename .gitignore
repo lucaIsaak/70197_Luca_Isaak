@@ -4,3 +4,6 @@ __pycache__/
 .venv/
 .claude/settings.local.json
 .claude/launch.json
+
+# Audit evidence PDF: sent by email, not part of the repository
+audit-evidence.pdf

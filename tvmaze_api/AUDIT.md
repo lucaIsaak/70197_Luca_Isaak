@@ -1,7 +1,7 @@
 # Audit: tvmaze_api
 
 ## How the audit was run
-The audit prompt from the submission guidelines was run with Claude Code (coding assistant) from this folder on 2026-11-25, read-only: no files modified, no project code executed, nothing committed or pushed. Findings were reviewed, fixes applied, and the audit was run again the same day (run 2). After the README sections were completed, a third run checked the whole repository, including its full Git history (run 3).
+The audit prompt from the submission guidelines was run with Claude Code (coding assistant) from this folder on 2026-11-25, read-only: no files modified, no project code executed, nothing committed or pushed. Findings were reviewed, fixes applied, and the audit was run again the same day (run 2). After the README sections were completed, a third run checked the whole repository, including its full Git history (run 3). A final run on 2026-12-16 re-checked the screenshots and the redesigned apps added after run 3 (run 4).
 
 ## What was checked
 - Tracked and untracked files (`git ls-files`, `git status`) and files ignored by `.gitignore`
@@ -45,6 +45,19 @@ Checked the full Git history of the submission repository (not only the current 
 - Possible concern: the app saves and removes shows with the service-role key, because writing needs it. It is meant to run locally; it should not be deployed publicly in this form. Documented under Limitations, no change needed.
 - Issue 2: Learning and AI-assistance sections are now written. **Still open:** screenshot.
 - No new issues.
+
+## Run 4: final re-audit before submission
+Run on 2026-12-16 with the same prompt, read-only, on the pushed `main` branch. It covered the two commits made after run 3 (the redesigned app and the screenshot) and the full Git history again.
+
+| # | Location | Finding | Action needed? | Result |
+|---|---|---|---|---|
+| 2 | `README.md` | Screenshot (still open after run 3) | Yes | **Resolved:** `screenshot.png` is committed and shown in the README |
+| 7 | `app.py` | The redesigned app builds HTML from TVmaze data (`unsafe_allow_html`), which could inject markup | Checked | No action: every API value (names, summaries, network, genres, URLs) passes through `html.escape` |
+| 8 | `.streamlit/config.toml` | New file | Checked | No action: theme settings only, no secrets. `secrets.toml` is ignored |
+| 9 | Commit metadata | My personal e-mail address is the author of every commit, so it is public | Possible concern | No action: a conscious decision. It is not a secret, and the repository is submitted under my name |
+| 10 | Repository root | `audit-evidence.pdf` sits untracked in the root | Yes | Added to the root `.gitignore`; the PDF goes by email, not into the repository |
+
+Rechecked: no keys, tokens, Supabase project URLs or local paths in any commit; `.env`, generated `shows*.json` and `__pycache__/` are ignored (only `shows_sample.json` is committed, with its CC BY-SA attribution); all imports are in `requirements.txt`; all Python files compile. The repository opens while logged out of GitHub. No issues remain open.
 
 ## Remaining limitations
 - The database was unreachable during the audit. Afterwards the Supabase project was restored and the loader was verified end to end (`--test`, `--file`, `--top`).

@@ -1,7 +1,7 @@
 # Audit: books_to_scrape
 
 ## How the audit was run
-The audit prompt from the submission guidelines was run with Claude Code (coding assistant) from this folder on 2026-11-25, read-only: no files modified, no project code executed, nothing committed or pushed. Findings were reviewed, fixes applied, and the audit was run again the same day (run 2). After the README sections were completed, a third run checked the whole repository, including its full Git history (run 3).
+The audit prompt from the submission guidelines was run with Claude Code (coding assistant) from this folder on 2026-11-25, read-only: no files modified, no project code executed, nothing committed or pushed. Findings were reviewed, fixes applied, and the audit was run again the same day (run 2). After the README sections were completed, a third run checked the whole repository, including its full Git history (run 3). A final run on 2026-12-16 re-checked the screenshots and the redesigned apps added after run 3 (run 4).
 
 ## What was checked
 - Tracked and untracked files (`git ls-files`, `git status`) and files ignored by `.gitignore`
@@ -43,6 +43,19 @@ Checked the full Git history of the submission repository (not only the current 
 - Issue 1: Learning and Limitations/assistance sections are now written. **Still open:** screenshot.
 - Imports still match `requirements.txt`; `.env.example` lists every variable the code uses.
 - No new issues.
+
+## Run 4: final re-audit before submission
+Run on 2026-12-16 with the same prompt, read-only, on the pushed `main` branch. It covered the two commits made after run 3 (the redesigned app and the screenshots) and the full Git history again.
+
+| # | Location | Finding | Action needed? | Result |
+|---|---|---|---|---|
+| 1 | `README.md` | Screenshot (still open after run 3) | Yes | **Resolved:** `screenshot.png` is committed and shown in the README |
+| 7 | `app.py` | The redesigned app builds HTML from scraped text (`unsafe_allow_html`), which could inject markup | Checked | No action: every scraped value (title, description, category, URLs) passes through `html.escape` |
+| 8 | `.streamlit/config.toml` | New file | Checked | No action: theme settings only, no secrets. `secrets.toml` is ignored |
+| 9 | Commit metadata | My personal e-mail address is the author of every commit, so it is public | Possible concern | No action: a conscious decision. It is not a secret, and the repository is submitted under my name |
+| 10 | Repository root | `audit-evidence.pdf` sits untracked in the root | Yes | Added to the root `.gitignore`; the PDF goes by email, not into the repository |
+
+Rechecked: no keys, tokens, Supabase project URLs or local paths in any commit; `.env`, `books100.json` and `__pycache__/` are ignored and were never committed; all imports are in `requirements.txt`; all Python files compile. The repository opens while logged out of GitHub. No issues remain open.
 
 ## Remaining limitations
 - The database was unreachable during the audit, so RLS policies were not inspected. Afterwards the project was restored: `--test` passes and `app.py` reads the 100 stored books from Supabase.
